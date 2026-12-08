@@ -1,6 +1,6 @@
 {
   "name": "redoc",
-  "version": "2.5.2-0.0.4",
+  "version": "2.5.2-0.0.5",
   "description": "ReDoc",
   "repository": {
     "type": "git",
@@ -27,7 +27,25 @@
   ],
   "main": "bundles/redoc.lib.js",
   "browser": "bundles/redoc.browser.lib.js",
+  "module": "bundles/redoc.esm.js",
   "types": "typings/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./typings/index.d.ts",
+      "browser": {
+        "import": "./bundles/redoc.esm.js",
+        "require": "./bundles/redoc.browser.lib.js"
+      },
+      "import": "./bundles/redoc.esm.js",
+      "require": "./bundles/redoc.lib.js"
+    },
+    "./bundles/*": "./bundles/*",
+    "./typings/*": "./typings/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./src/**"
+  ],
   "scripts": {
     "start": "webpack serve --mode=development --env playground --hot --config demo/webpack.config.ts",
     "start:prod": "webpack serve --env playground --mode=production --config demo/webpack.config.ts",
@@ -44,7 +62,8 @@
     "bundle:standalone": "webpack --env production --env standalone --mode=production",
     "bundle:lib": "webpack --mode=production && npm run declarations",
     "bundle:browser": "webpack --env production --env browser --mode=production",
-    "bundle": "npm run bundle:clean && npm run bundle:lib && npm run bundle:browser && npm run bundle:standalone ",
+    "bundle:esm": "webpack --env production --env esm --mode=production",
+    "bundle": "npm run bundle:clean && npm run bundle:lib && npm run bundle:browser && npm run bundle:esm && npm run bundle:standalone ",
     "declarations": "tsc --emitDeclarationOnly -p tsconfig.lib.json && cp -R src/types typings/",
     "stats": "webpack --env production --env standalone --json --profile --mode=production > stats.json",
     "prettier": "prettier --write \"src/**/*.{ts,tsx}\"",
@@ -175,7 +194,11 @@
     },
     {
       "path": "./bundles/redoc.browser.lib.js",
-      "limit": "100 kB"
+      "limit": "350 kB"
+    },
+    {
+      "path": "./bundles/redoc.esm.js",
+      "limit": "350 kB"
     }
   ],
   "jest": {
